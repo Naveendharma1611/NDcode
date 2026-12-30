@@ -23,3 +23,29 @@ export async function authPost<T>(path: string): Promise<T> {
   if (!res.ok) throw new Error("Could not save your progress. Please try again.");
   return res.json() as Promise<T>;
 }
+
+export async function authGet<T>(path: string): Promise<T> {
+  const token =
+    typeof window !== "undefined"
+      ? localStorage.getItem("ndcode_access")
+      : null;
+
+  if (!token) throw new Error("LOGIN_REQUIRED");
+
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  if (res.status === 401) {
+    throw new Error("LOGIN_REQUIRED");
+  }
+
+  if (!res.ok) {
+    throw new Error("Could not load dashboard.");
+  }
+
+  return res.json() as Promise<T>;
+}

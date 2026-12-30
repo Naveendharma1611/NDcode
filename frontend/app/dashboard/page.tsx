@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
-import { authGet } from "@/lib/authFetch";
+import { authGet } from "@/lib/apiClient";
 import { clearSession } from "@/services/auth";
 
 type Stats = {
